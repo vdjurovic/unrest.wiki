@@ -103,6 +103,53 @@ get http://jsonplaceholder.typicode.com/comments?postId=${postId} -p  "postId=1"
 ```
 As you can see, you can parametrize both path and query string variables. This can come handy when scripting, as we will show in following sections.
 
+## Basic commands
+This section provides descriptions of built-in commands and how they can be used.
+
+### `save`
+This command is used to save specified value in a file, or current session. Session can be described as a current environment in which application runs. So, when you save something to session, you basically create a variable with specified value. An example of saving variable into a session or a file:
+
+```
+save -s myvar "some value"
+save -f myfile.txt "some text"
+```
+
+The first command will set variable `myvar` with the value `some value`. The other command saves specified text into a file called `myfile.txt`. File path is calculated relative to current working directory.
+
+### `env`
+This command displays all variables within the current session. Variables include default and test configuration, and any variables created by `save` command. 
+
+```
+env
+defaultConfigFile: ./unrest.config.json
+testConfigFile:    ./tests.json
+defaults: 
+  defaults: 
+    headers: 
+      X-Viper-ApplicationId: 965678eafe326f2cedfdaf2fddf72005
+      X-Viper-OrgId:         cd396e18ed05e9bf701cb0aaf3e900cb
+    host:    https://localhost:8081
+  client: 
+    connection: 
+      rejectUnauthorized: false
+session: 
+  myvar:  some value
+```
+
+### `extract`
+This command extracts header, status code or body content from HTTP response. It is intended to be used with input piped from HTTP response. An example for each case is given bellow:
+```
+unrest> get http://jsonplaceholder.typicode.com/posts/1 | extract -s
+200
+unrest> get http://jsonplaceholder.typicode.com/posts/1 | extract -h 'content-type'
+application/json; charset=utf-8
+unrest> get http://jsonplaceholder.typicode.com/posts/1 | extract -b
+{ userId: 1,
+  id: 1,
+  title: 'sunt aut facere repellat provident occaecati excepturi optio reprehenderit',
+  body: 'quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto' }
+```
+
 ## Basic configuration
 unREST allows you to specify configuration options in files which are then used to execute HTTP requests. Generally, two configuration files are expected:
 * default configuration, which specifies options applied to all requests
