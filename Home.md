@@ -199,4 +199,42 @@ For configuing `client` section, you can use all request/response configuration 
 options `rejectUnauthorized` to `false`, which allows the client to accept self-signed SSL certificates for HTTPS requests.
 
 ### Per-test configuration
+You can create variety of tests configured in JSON format. By default, unREST assumes these tests are stored in file called `tests.json` in current directory, but you can specify other files by passing path to `-t` option when you start up the application.
 
+An example of test to create a post in `JSONPlaceholder` API is shown in a snippet bellow:
+```
+{
+  "createPost": {
+    "request": {
+       "endpoint": "/posts",
+       "headers":{
+          "Content-Type": "application/json"
+       },
+       "body":{
+           "content": "{\"title\":\"foo\",\"userId\":1,\"body\":\"bar\"}"
+       }
+    }
+  }
+}
+```
+
+This will create a request for endpoint `/posts`, with specified headers and body content. Notice that here we specify only endpoint without host part, because we assume that host is specified in default configuration.
+
+Instead of specifying body content directly in test configuration, we can instead specify a path to external file which contains body content:
+```
+{
+  "createPost": {
+    "request": {
+       "endpoint": "/posts",
+       "headers":{
+          "Content-Type": "application/json"
+       },
+       "body":{
+           "file": "path/to/file,json"
+       }
+    }
+  }
+}
+```
+
+Path to this file is also relative to current directory.
