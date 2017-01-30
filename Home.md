@@ -1,7 +1,7 @@
 # Installation
 *Warning:* This module is not available in NPM yet, so you will need to run it from source code. The easiest way:
 ```
-nodejs unrest-cli.js
+npm install unrest
 ```
 
 # Sample usage
